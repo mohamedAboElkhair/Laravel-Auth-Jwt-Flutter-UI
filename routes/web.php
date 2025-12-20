@@ -3,8 +3,11 @@
 use App\Jobs\SlowJob;
 use Illuminate\Support\Facades\Route;
 
+// Route::get('/', function () {
+//     SlowJob::dispatch();
+//     return view('welcome');
+// });
 Route::get('/', function () {
-    SlowJob::dispatch();
     return view('welcome');
 });
 
@@ -29,11 +32,6 @@ Route::get('/route-cache', function () {
     return '<h1>Routes cached</h1>';
 });
 
-//Clear Route cache:
-Route::get('/route-clear', function () {
-    $exitCode = Artisan::call('route:clear');
-    return '<h1>Route cache cleared</h1>';
-});
 
 //Clear View cache:
 Route::get('/view-clear', function () {

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Middleware\JWT;
-use App\Jobs\SlowJob;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
@@ -46,9 +45,9 @@ class AuthController extends Controller
 
         //  $user = User::SendRestLink();
 
-      //  return response()->json(['message' => $status], 200);
+        //  return response()->json(['message' => $status], 200);
     }
-     public function resetPassword(Request $request)
+    public function resetPassword(Request $request)
     {
         $request->validate([
             'token' => 'required',
